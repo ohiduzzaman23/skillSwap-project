@@ -5,12 +5,19 @@ import SkillCard from "../SkillCard";
 
 const Home = () => {
   const [skills, setSkills] = useState([]);
+  const [loading, setLoading] = useState(true); // 🔹 Loading state
 
   useEffect(() => {
     fetch("/skills.json")
       .then((res) => res.json())
-      .then((data) => setSkills(data))
-      .catch((error) => console.error("Error loading skills:", error));
+      .then((data) => {
+        setSkills(data);
+        setLoading(false); // 🔹 Stop loading after data loaded
+      })
+      .catch((error) => {
+        console.error("Error loading skills:", error);
+        setLoading(false);
+      });
   }, []);
 
   return (
@@ -55,18 +62,34 @@ const Home = () => {
             Popular Skills
           </motion.h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skills.slice(0, 6).map((skill, index) => (
+          {loading ? (
+            <div className="flex justify-center items-center py-10">
               <motion.div
-                key={skill.skillId}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <SkillCard skill={skill} />
-              </motion.div>
-            ))}
-          </div>
+                className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"
+                initial={{ rotate: 0 }}
+                animate={{ rotate: 360 }}
+                transition={{
+                  repeat: Infinity,
+                  ease: "linear",
+                  duration: 1,
+                }}
+              ></motion.div>
+              <p className="ml-3 text-indigo-600 font-semibold">Loading...</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {skills.slice(0, 6).map((skill, index) => (
+                <motion.div
+                  key={skill.skillId}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <SkillCard skill={skill} />
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
