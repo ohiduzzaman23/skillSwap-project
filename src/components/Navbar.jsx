@@ -26,8 +26,8 @@ const Navbar = () => {
     }`;
 
   return (
-    <nav className="bg-indigo-600 text-white px-6 py-3">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+    <nav className="bg-indigo-600 text-white px-6 py-3 ">
+      <div className="w-11/12 mx-auto flex justify-between items-center">
         {/* Logo */}
         <Link to="/" className="font-bold text-xl">
           SkillSwap
