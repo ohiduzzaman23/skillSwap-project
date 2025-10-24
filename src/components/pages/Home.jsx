@@ -5,14 +5,14 @@ import SkillCard from "../SkillCard";
 
 const Home = () => {
   const [skills, setSkills] = useState([]);
-  const [loading, setLoading] = useState(true); // 🔹 Loading state
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/skills.json")
       .then((res) => res.json())
       .then((data) => {
         setSkills(data);
-        setLoading(false); // 🔹 Stop loading after data loaded
+        setLoading(false);
       })
       .catch((error) => {
         console.error("Error loading skills:", error);
