@@ -6,7 +6,6 @@ const Profile = () => {
   const { user, logOut } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  // Logout function
   const handleLogout = async () => {
     try {
       await logOut();
@@ -18,39 +17,47 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <div className="text-center mt-20">
-        <p>Loading user...</p>
+      <div className="flex justify-center items-center h-screen">
+        <p className="text-gray-500 text-lg">Loading user...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-xl mx-auto p-8 bg-white shadow mt-10 rounded-xl text-center">
-      <h2 className="text-2xl font-bold mb-4">My Profile</h2>
+    <div className="flex justify-center items-center h-screen bg-gray-50">
+      <div className="max-w-xl w-full mx-auto p-8 bg-white shadow-lg rounded-xl text-center">
+        <h2 className="text-3xl font-bold mb-6 text-indigo-600">My Profile</h2>
 
-      <img
-        src={user.photoURL || "https://i.ibb.co/5GzXkwq/user.png"}
-        alt="profile"
-        className="w-24 h-24 mx-auto rounded-full mb-4"
-      />
-      <p className="text-gray-600 mb-2">
-        Name: {user.displayName || "No name"}
-      </p>
-      <p className="text-gray-600 mb-4">Email: {user.email || "No email"}</p>
+        <img
+          src={user.photoURL || "https://i.ibb.co/5GzXkwq/user.png"}
+          alt="profile"
+          className="w-28 h-28 mx-auto rounded-full mb-4 border-4 border-indigo-200 shadow-sm"
+        />
+        <p className="text-gray-700 mb-2">
+          <span className="font-semibold">Name:</span>{" "}
+          {user.displayName || "No name"}
+        </p>
+        <p className="text-gray-700 mb-6">
+          <span className="font-semibold">Email:</span>{" "}
+          {user.email || "No email"}
+        </p>
 
-      <button
-        onClick={() => navigate("/update-profile")}
-        className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 mr-3"
-      >
-        Update Profile
-      </button>
+        <div className="flex justify-center gap-4">
+          <button
+            onClick={() => navigate("/update-profile")}
+            className="bg-blue-500 text-white px-5 py-2 rounded-lg hover:bg-blue-600 transition"
+          >
+            Update Profile
+          </button>
 
-      <button
-        onClick={handleLogout}
-        className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
-      >
-        Logout
-      </button>
+          <button
+            onClick={handleLogout}
+            className="bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 transition"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
