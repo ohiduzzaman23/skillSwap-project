@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "../Navbar";
+import Footer from "../Footer";
 
 const HomeLayout = () => {
   return (
@@ -12,9 +13,7 @@ const HomeLayout = () => {
 
       {/* Footer */}
       <footer className="bg-gray-100 text-center py-4 mt-10">
-        <p className="text-gray-500 text-sm">
-          © 2025 SkillSwap. All rights reserved.
-        </p>
+        <Footer></Footer>
       </footer>
     </div>
   );

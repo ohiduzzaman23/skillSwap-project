@@ -1,55 +1,76 @@
 import React from "react";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaEnvelope,
+  FaPhone,
+} from "react-icons/fa";
 
 const Footer = () => {
-  return (
-    <div>
-      <footer className="bg-gray-900 text-gray-300 text-sm py-6">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* <!-- Left: Copyright --> */}
-          <p className="text-center md:text-left">
-            © <span id="year"></span> SkillSwap. All rights reserved.
-          </p>
+  const year = new Date().getFullYear();
 
-          {/* <!-- Middle: Links --> */}
-          <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-white">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-white">
-              Terms
-            </a>
-            <a href="#" className="hover:text-white">
-              Contact
-            </a>
+  return (
+    <footer className="bg-gray-900 text-gray-300 text-sm py-6">
+      <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="text-center md:text-left">
+          © {year} SkillSwap. All rights reserved.
+        </p>
+
+        <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+          <a href="/privacy-policy" className="hover:text-white">
+            Privacy Policy
+          </a>
+          <a href="/terms" className="hover:text-white">
+            Terms
+          </a>
+          <a href="/contact" className="hover:text-white">
+            Contact
+          </a>
+        </div>
+
+        <div className="flex flex-col md:flex-row items-center gap-3">
+          <div className="flex items-center gap-2">
+            <FaEnvelope />
+            <span>info@skillswap.com</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <FaPhone />
+            <span>+8801723 568813</span>
           </div>
 
-          {/* <!-- Right: Social --> */}
-          <div className="flex items-center gap-3">
-            <a href="#" aria-label="Facebook" className="hover:text-white">
-              <svg
-                className="w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              ></svg>
+          <div className="flex items-center gap-3 mt-2 md:mt-0">
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="hover:text-white"
+            >
+              <FaFacebookF />
             </a>
-            <a href="#" aria-label="Twitter" className="hover:text-white">
-              <svg
-                className="w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              ></svg>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Twitter"
+              className="hover:text-white"
+            >
+              <FaTwitter />
             </a>
-            <a href="#" aria-label="LinkedIn" className="hover:text-white">
-              <svg
-                className="w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              ></svg>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="hover:text-white"
+            >
+              <FaLinkedinIn />
             </a>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 };
 

@@ -116,14 +116,7 @@ const Signup = () => {
           </Link>
         </p>
 
-        <div className="mt-6 text-center">
-          <button
-            onClick={handleGoogleSignup}
-            className="border border-gray-300 rounded-md px-4 py-2 w-full hover:bg-gray-100 transition"
-          >
-            Continue with Google
-          </button>
-        </div>
+        <div className="mt-6 text-center"></div>
       </div>
     </div>
   );
