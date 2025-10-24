@@ -3,11 +3,14 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { AuthContext } from "../../providers/AuthProvider";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { sendPasswordResetEmail } from "firebase/auth";
+import { auth } from "../../firebase";
 
 const Login = () => {
-  const { signInUser, signInWithGoogle } = useContext(AuthContext);
+  const { signInUser } = useContext(AuthContext);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
@@ -17,6 +20,8 @@ const Login = () => {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
+
+    setResetEmail(email);
 
     signInUser(email, password)
       .then(() => {
@@ -29,13 +34,20 @@ const Login = () => {
       });
   };
 
-  const handleGoogleLogin = () => {
-    signInWithGoogle()
+  const handleForgotPassword = () => {
+    if (!resetEmail) {
+      toast.error("Please enter your email first!");
+      return;
+    }
+
+    sendPasswordResetEmail(auth, resetEmail)
       .then(() => {
-        toast.success("Logged in with Google");
-        navigate(from, { replace: true });
+        toast.success("Password reset email sent!");
       })
-      .catch(() => toast.error("Google Login Failed"));
+      .catch((err) => {
+        console.error(err);
+        toast.error("Failed to send reset email");
+      });
   };
 
   return (
@@ -50,11 +62,12 @@ const Login = () => {
               type="email"
               name="email"
               required
+              onChange={(e) => setResetEmail(e.target.value)}
               className="w-full border rounded-md p-2 mt-1"
             />
           </div>
 
-          <div className="mb-4 relative">
+          <div className="mb-2 relative">
             <label>Password</label>
             <input
               type={showPassword ? "text" : "password"}
@@ -68,6 +81,16 @@ const Login = () => {
             >
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
+          </div>
+
+          <div className="text-right mb-4">
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              className="text-sm text-blue-500 hover:underline"
+            >
+              Forgot password?
+            </button>
           </div>
 
           {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
@@ -86,15 +109,6 @@ const Login = () => {
             Signup
           </Link>
         </p>
-
-        <div className="mt-6 text-center">
-          <button
-            onClick={handleGoogleLogin}
-            className="border border-gray-300 rounded-md px-4 py-2 w-full hover:bg-gray-100 transition"
-          >
-            Continue with Google
-          </button>
-        </div>
       </div>
     </div>
   );
