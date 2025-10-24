@@ -19,7 +19,6 @@ const Signup = () => {
     const photo = form.photo.value;
     const password = form.password.value;
 
-    // 🔹 Password validation
     if (password.length < 6)
       return setError("Password must be at least 6 characters");
     if (!/[A-Z]/.test(password))

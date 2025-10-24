@@ -35,7 +35,6 @@ const Slider = () => {
   const [current, setCurrent] = useState(0);
   const slide = slides[current];
 
-  // Auto slide change
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);

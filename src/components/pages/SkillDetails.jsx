@@ -31,7 +31,7 @@ const SkillDetails = () => {
   }
 
   return (
-    <div className="bg-gray-50 min-h-[calc(100vh-80px)] flex items-center justify-center py-10">
+    <div className="bg-gray-50 min-h-screen flex items-center justify-center py-10">
       <div className="max-w-5xl w-full mx-auto p-6 bg-white rounded-xl shadow-md flex flex-col justify-center">
         <button
           onClick={() => navigate("/")}
