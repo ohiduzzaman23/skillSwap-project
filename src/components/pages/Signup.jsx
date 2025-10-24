@@ -1,13 +1,14 @@
 import React, { useContext, useState } from "react";
-
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { AuthContext } from "../../providers/AuthProvider";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Signup = () => {
   const { createUser, updateUserProfile, signInWithGoogle } =
     useContext(AuthContext);
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSignup = (e) => {
@@ -82,14 +83,20 @@ const Signup = () => {
             />
           </div>
 
-          <div className="mb-3">
+          <div className="mb-3 relative">
             <label>Password</label>
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               name="password"
               required
-              className="w-full border rounded-md p-2 mt-1"
+              className="w-full border rounded-md p-2 mt-1 pr-10"
             />
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-9 cursor-pointer text-gray-600"
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
           </div>
 
           {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
@@ -109,7 +116,14 @@ const Signup = () => {
           </Link>
         </p>
 
-        <div className="mt-6 text-center"></div>
+        <div className="mt-6 text-center">
+          <button
+            onClick={handleGoogleSignup}
+            className="border border-gray-300 rounded-md px-4 py-2 w-full hover:bg-gray-100 transition"
+          >
+            Continue with Google
+          </button>
+        </div>
       </div>
     </div>
   );
