@@ -1,16 +1,39 @@
-# React + Vite
+# SkillSwap - A Local Skill Exchange Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Purpose
 
-Currently, two official plugins are available:
+SkillSwap is a single-page application for offering, learning, and trading skills locally.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Live Demo
 
-## React Compiler
+Live URL: https://your-live-url.netlify.app
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key Features
 
-## Expanding the ESLint configuration
+- Firebase Authentication (Email/Password + Google)
+- Protected Skill Details page with booking form
+- Responsive UI for mobile/tablet/desktop
+- Hero slider using Swiper
+- Animations using AOS / Framer Motion
+- Toast notifications with react-hot-toast
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+React, Vite, Firebase, React Router, Swiper, AOS, react-hot-toast
+
+## Setup
+
+1. Clone repo
+2. Create `.env.local` with your Firebase keys (see example)
+3. `npm install`
+4. `npm run dev`
+
+## Deploy
+
+- Recommended: Netlify / Firebase Hosting / Surge
+- Ensure you add the deployed domain to Firebase Authorized Domains.
+
+## Notes
+
+- Password requirements: >=6 chars, at least one uppercase and one lowercase.
+- Protected routes redirect to login and then back to intended page.
