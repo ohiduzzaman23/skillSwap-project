@@ -44,7 +44,7 @@ const Slider = () => {
 
   return (
     <div
-      className="relative w-full h-[520px] sm:h-[580px] md:h-[520px] rounded-3xl overflow-hidden shadow-xl transition-all"
+      className="relative w-full h-[520px] sm:h-[580px] md:h-[520px] rounded-3xl overflow-hidden shadow-xl transition-all -z-1"
       style={{ backgroundColor: slide.bgColor }}
     >
       <AnimatePresence mode="wait">

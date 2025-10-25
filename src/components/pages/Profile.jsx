@@ -17,22 +17,23 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex justify-center items-center h-screen overflow-hidden">
         <p className="text-gray-500 text-lg">Loading user...</p>
       </div>
     );
   }
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-50">
-      <div className="max-w-xl w-full mx-auto p-8 bg-white shadow-lg rounded-xl text-center">
+    <div className="flex justify-center items-center h-screen bg-gray-50 overflow-hidden">
+      <div className="max-w-md w-full mx-auto p-6 bg-white shadow-lg rounded-xl text-center">
         <h2 className="text-3xl font-bold mb-6 text-indigo-600">My Profile</h2>
 
         <img
           src={user.photoURL || "https://i.ibb.co/5GzXkwq/user.png"}
           alt="profile"
-          className="w-28 h-28 mx-auto rounded-full mb-4 border-4 border-indigo-200 shadow-sm"
+          className="w-24 h-24 mx-auto rounded-full mb-4 border-4 border-indigo-200 shadow-sm"
         />
+
         <p className="text-gray-700 mb-2">
           <span className="font-semibold">Name:</span>{" "}
           {user.displayName || "No name"}

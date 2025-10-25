@@ -12,7 +12,7 @@ const HomeLayout = () => {
       <Outlet />
 
       {/* Footer */}
-      <footer className="bg-gray-100 text-center py-4 mt-10">
+      <footer className="bg-gray-100 text-center">
         <Footer></Footer>
       </footer>
     </div>
